@@ -1,0 +1,24 @@
+{
+  "name": "E-Voting OSIM & MPK MTs Cipasung",
+  "short_name": "E-Voting MTsC",
+  "description": "Aplikasi Pemilihan Ketua & Wakil Ketua OSIM dan MPK Madrasah Tsanawiyah Cipasung",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
