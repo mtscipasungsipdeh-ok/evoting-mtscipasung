@@ -3,33 +3,2031 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Voting OSIM & MPK - Madrasah Tsanawiyah Cipasung</title>
+  
+  <!-- Tailwind CSS, FontAwesome, SweetAlert2 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
   <meta name="theme-color" content="#064e3b">
-  <title>E-Voting OSIM &amp; MPK MTs Cipasung</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="./icon-512.png">
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background-color: #064e3b;
-      color: #facc15;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-  </style>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-512.png">
 </head>
-<body>
-  <p>Membuka Aplikasi E-Voting MTs Cipasung...</p>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =================================================================== -->
+  <!-- VIEW 1: LAYAR SELAMAT DATANG (LANDING PAGE)                         -->
+  <!-- =================================================================== -->
+  <section id="view-welcome" class="hero-bg islamic-pattern min-h-screen w-full flex items-center justify-center p-4 sm:p-6">
+    <div class="hero-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 max-w-4xl w-full text-center fade-in">
+      <div class="glass-card rounded-3xl p-8 sm:p-12 md:p-14">
+        
+        <!-- Logo Madrasah -->
+        <div class="flex justify-center mb-6">
+          <div id="welcome-logo-container" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/10 border-2 border-yellow-400/70 p-2 flex items-center justify-center shadow-lg">
+            <img id="welcome-logo-img" src="" alt="Logo MTs Cipasung" class="hidden w-full h-full object-contain rounded-full">
+            <i id="welcome-logo-fallback" class="fa-solid fa-mosque text-4xl sm:text-5xl text-yellow-400"></i>
+          </div>
+        </div>
+
+        <!-- Lencana Resmi -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/70 border border-yellow-500/40 text-yellow-300 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-6">
+          <i class="fa-solid fa-star-and-crescent text-yellow-400"></i>
+          <span>Pemilihan Raya Demokrasi Madrasah</span>
+        </div>
+
+        <!-- Teks Utama Tersusun Rapi & Presisi -->
+        <h1 class="text-white font-extrabold tracking-tight leading-snug mb-6">
+          <span class="block text-base sm:text-lg md:text-xl font-medium text-emerald-200 mb-2">
+            Selamat Datang di Web Resmi Aplikasi Pemilihan
+          </span>
+          <span class="block text-2xl sm:text-3xl md:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-200 mb-2">
+            Ketua dan Wakil Ketua Organisasi Siswa Intra Madrasah (OSIM)
+          </span>
+          <span class="block text-sm sm:text-base md:text-lg font-medium text-emerald-100 my-1">
+            dan
+          </span>
+          <span class="block text-2xl sm:text-3xl md:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-200 mb-3">
+            Ketua dan Wakil Ketua Majelis Perwakilan Kelas (MPK)
+          </span>
+          <span id="welcome-nama-madrasah" class="block text-lg sm:text-2xl font-bold text-white uppercase tracking-wide pt-2 border-t border-yellow-500/30 mt-4">
+            Madrasah Tsanawiyah Cipasung
+          </span>
+        </h1>
+
+        <p id="welcome-tahun-pelajaran" class="text-emerald-200/90 text-sm sm:text-base mb-8">
+          Tahun Pelajaran 2026/2027 &bull; Jujur, Adil, Langsung, Umum, Bebas, dan Rahasia
+        </p>
+
+        <!-- Tombol Perintah Login -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button onclick="showView('view-login')" class="bg-gold-gradient text-emerald-950 font-bold text-base sm:text-lg px-10 py-4 rounded-xl shadow-xl hover:shadow-yellow-500/30 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-3 w-full sm:w-auto justify-center">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Masuk / Login</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Footer Ringkas -->
+      <p class="text-emerald-200/70 text-xs mt-6">
+        &copy; <span id="footer-year">2026</span> Panitia Pemilihan OSIM &amp; MPK &mdash; Madrasah Tsanawiyah Cipasung
+      </p>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 2: HALAMAN LOGIN                                               -->
+  <!-- =================================================================== -->
+  <section id="view-login" class="hidden hero-bg islamic-pattern min-h-screen w-full flex items-center justify-center p-4">
+    <div class="hero-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 max-w-md w-full fade-in">
+      <div class="glass-login rounded-3xl p-8 sm:p-10">
+        
+        <!-- Header Login -->
+        <div class="text-center mb-7">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-900 text-yellow-400 flex items-center justify-center text-2xl shadow-md mb-4 border border-yellow-500/40">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <h2 class="text-2xl font-extrabold text-emerald-950">Login E-Voting</h2>
+          <p class="text-sm text-slate-500 mt-1">Madrasah Tsanawiyah Cipasung</p>
+        </div>
+
+        <!-- Form Login -->
+        <form id="form-login" onsubmit="handleLogin(event)" class="space-y-5">
+          <div>
+            <label for="login-username" class="block text-sm font-semibold text-emerald-900 mb-1.5">
+              Username / NIS
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-emerald-700">
+                <i class="fa-solid fa-id-card"></i>
+              </span>
+              <input type="text" id="login-username" required autocomplete="off"
+                placeholder="Masukkan NIS atau Username Admin"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-600/20 outline-none transition text-slate-800 text-sm">
+            </div>
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-sm font-semibold text-emerald-900 mb-1.5">
+              Password
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-emerald-700">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+              <input type="password" id="login-password" required
+                placeholder="Masukkan Password / NIS"
+                class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-600/20 outline-none transition text-slate-800 text-sm">
+              <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-emerald-700">
+                <i id="eye-icon" class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Info Pemilih -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start gap-2.5 text-xs text-emerald-900">
+            <i class="fa-solid fa-circle-info text-emerald-700 mt-0.5"></i>
+            <span>Pemilih masuk menggunakan <strong>NIS</strong> sebagai Username dan Password.</span>
+          </div>
+
+          <!-- Tombol Submit -->
+          <button type="submit" id="btn-login-submit"
+            class="w-full bg-emerald-900 hover:bg-emerald-800 text-white font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+            <span id="btn-login-text">Masuk Sekarang</span>
+            <i id="btn-login-spinner" class="fa-solid fa-circle-notch fa-spin hidden"></i>
+          </button>
+        </form>
+
+        <!-- Kembali ke Beranda -->
+        <div class="mt-6 text-center">
+          <button type="button" onclick="showView('view-welcome')" class="text-sm font-medium text-slate-500 hover:text-emerald-800 transition inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+            <span>Kembali ke Beranda</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 3: PANEL ADMIN (KERANGKA UNTUK TAHAP 3 & 5)                    -->
+  <!-- =================================================================== -->
+  <section id="view-admin" class="hidden min-h-screen w-full flex bg-slate-100">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-emerald-950 text-white flex flex-col shrink-0 shadow-xl">
+      <div class="p-5 border-b border-emerald-800/70 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-yellow-500/20 border border-yellow-400/50 flex items-center justify-center text-yellow-400">
+          <i class="fa-solid fa-mosque"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm leading-tight">Panel Admin</h3>
+          <p class="text-xs text-emerald-300">E-Voting MTs Cipasung</p>
+        </div>
+      </div>
+
+      <nav class="flex-1 py-4 space-y-1 text-sm">
+        <button onclick="switchAdminTab('tab-dashboard', this)" class="nav-item active w-full text-left px-5 py-3 flex items-center gap-3 hover:bg-emerald-900/60 transition">
+          <i class="fa-solid fa-chart-pie w-5 text-center"></i> Dashboard Real Count
+        </button>
+        <button onclick="switchAdminTab('tab-profil', this)" class="nav-item w-full text-left px-5 py-3 flex items-center gap-3 hover:bg-emerald-900/60 transition">
+          <i class="fa-solid fa-school w-5 text-center"></i> Profil Madrasah
+        </button>
+        <button onclick="switchAdminTab('tab-pemilih', this)" class="nav-item w-full text-left px-5 py-3 flex items-center gap-3 hover:bg-emerald-900/60 transition">
+          <i class="fa-solid fa-users w-5 text-center"></i> Data Pemilih
+        </button>
+        <button onclick="switchAdminTab('tab-kandidat', this)" class="nav-item w-full text-left px-5 py-3 flex items-center gap-3 hover:bg-emerald-900/60 transition">
+          <i class="fa-solid fa-user-tie w-5 text-center"></i> Data Kandidat
+        </button>
+        <button onclick="switchAdminTab('tab-hasil', this)" class="nav-item w-full text-left px-5 py-3 flex items-center gap-3 hover:bg-emerald-900/60 transition">
+          <i class="fa-solid fa-file-signature w-5 text-center"></i> Rekap Hasil
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-emerald-800/70">
+        <button onclick="logout()" class="w-full py-2.5 px-4 rounded-xl bg-red-600/90 hover:bg-red-700 text-white text-sm font-semibold flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-right-from-bracket"></i> Keluar (Logout)
+        </button>
+      </div>
+    </aside>
+
+    <!-- Konten Utama Admin -->
+    <main class="flex-1 p-6 sm:p-8 overflow-y-auto">
+      <!-- TAB DASHBOARD REAL COUNT -->
+      <div id="tab-dashboard" class="admin-tab fade-in">
+        <div id="dashboard-fullscreen-area" class="bg-slate-100 rounded-2xl transition-all">
+          <!-- Header Dashboard -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 bg-emerald-950 text-white p-5 rounded-2xl shadow-md">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span id="live-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600 text-[11px] font-bold uppercase tracking-wider animate-pulse">
+                  <span class="w-2 h-2 rounded-full bg-white"></span> LIVE REAL COUNT
+                </span>
+                <span id="rc-waktu-update" class="text-xs text-emerald-200">Memuat...</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-yellow-400">
+                Hasil Real Count Pemilihan OSIM &amp; MPK MTs Cipasung
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="toggleAutoRefresh()" id="btn-toggle-live" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-pause"></i> Jeda Auto-Refresh
+              </button>
+              <button onclick="loadRealCount()" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate"></i> Refresh
+              </button>
+              <button onclick="toggleFullscreenDashboard()" id="btn-fullscreen" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-emerald-950 text-xs font-extrabold flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-expand"></i> Layar Penuh
+              </button>
+            </div>
+          </div>
+
+          <!-- Kartu Statistik Partisipasi -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Total DPT</p>
+              <h3 id="stat-dpt" class="text-2xl sm:text-3xl font-extrabold text-emerald-950 mt-1">0</h3>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Sudah Memilih</p>
+              <h3 id="stat-sudah" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0</h3>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Belum Memilih</p>
+              <h3 id="stat-belum" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</h3>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Partisipasi</p>
+              <h3 id="stat-persen" class="text-2xl sm:text-3xl font-extrabold text-blue-700 mt-1">0%</h3>
+            </div>
+          </div>
+
+          <!-- Grafik & Perolehan Suara Berdampingan (OSIM vs MPK) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Panel OSIM -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between border-b pb-3 mb-4">
+                <h3 class="font-extrabold text-lg text-emerald-950">Perolehan Suara OSIM</h3>
+                <span id="total-suara-osim" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">0 Suara</span>
+              </div>
+              <div class="h-60 mb-5">
+                <canvas id="chart-osim"></canvas>
+              </div>
+              <div id="list-rc-osim" class="space-y-3"></div>
+            </div>
+
+            <!-- Panel MPK -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between border-b pb-3 mb-4">
+                <h3 class="font-extrabold text-lg text-emerald-950">Perolehan Suara MPK</h3>
+                <span id="total-suara-mpk" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">0 Suara</span>
+              </div>
+              <div class="h-60 mb-5">
+                <canvas id="chart-mpk"></canvas>
+              </div>
+              <div id="list-rc-mpk" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB REKAP HASIL PEMILIHAN -->
+      <div id="tab-hasil" class="admin-tab hidden fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-2xl font-bold text-emerald-950">Rekapitulasi Hasil Resmi</h2>
+            <p class="text-slate-500 text-sm">Cetak berita acara rekapitulasi terpisah untuk OSIM dan MPK dengan tanda tangan 4 pejabat.</p>
+          </div>
+          <button onclick="handleResetSuara()" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-2 shadow-sm">
+            <i class="fa-solid fa-trash-can"></i> Reset Data Suara (Uji Coba)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Kartu Rekap OSIM -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-extrabold text-emerald-950">Rekap Hasil OSIM</h3>
+              <button onclick="cetakRekapResmi('OSIM')" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex items-center gap-2">
+                <i class="fa-solid fa-print"></i> Cetak Rekap OSIM
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-emerald-950 text-white text-xs">
+                  <tr>
+                    <th class="px-3 py-2.5">No</th>
+                    <th class="px-3 py-2.5">Pasangan Calon</th>
+                    <th class="px-3 py-2.5 text-center">Suara</th>
+                    <th class="px-3 py-2.5 text-center">%</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-rekap-osim" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Kartu Rekap MPK -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-extrabold text-emerald-950">Rekap Hasil MPK</h3>
+              <button onclick="cetakRekapResmi('MPK')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-2">
+                <i class="fa-solid fa-print"></i> Cetak Rekap MPK
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-amber-700 text-white text-xs">
+                  <tr>
+                    <th class="px-3 py-2.5">No</th>
+                    <th class="px-3 py-2.5">Pasangan Calon</th>
+                    <th class="px-3 py-2.5 text-center">Suara</th>
+                    <th class="px-3 py-2.5 text-center">%</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-rekap-mpk" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- TAB PROFIL MADRASAH -->
+      <div id="tab-profil" class="admin-tab hidden fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-2xl font-bold text-emerald-950">Profil Madrasah &amp; Pejabat</h2>
+            <p class="text-slate-500 text-sm">Data ini digunakan pada layar utama, kop surat, daftar hadir, dan tanda tangan resmi.</p>
+          </div>
+        </div>
+
+        <form id="form-profil" onsubmit="handleSimpanProfil(event)" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
+          <!-- Status Pemilihan -->
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="font-bold text-emerald-950 text-sm">Status Akses Bilik Suara Pemilih</h4>
+              <p class="text-xs text-emerald-700">Pilih BUKA agar siswa dapat login menggunakan NIS, atau TUTUP jika pemungutan suara selesai.</p>
+            </div>
+            <select id="prof-Status_Pemilihan" class="px-4 py-2.5 rounded-xl border border-emerald-300 font-bold text-sm bg-white text-emerald-900">
+              <option value="BUKA">BUKA (Aktif)</option>
+              <option value="TUTUP">TUTUP (Nonaktif)</option>
+            </select>
+          </div>
+
+          <!-- Identitas Madrasah -->
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-800 border-b pb-2 mb-4">Identitas Madrasah</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">NPSN</label>
+                <input type="text" id="prof-NPSN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">NSM</label>
+                <input type="text" id="prof-NSM" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Tahun Pelajaran</label>
+                <input type="text" id="prof-Tahun_Pelajaran" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+              <div class="md:col-span-2">
+                <label class="block font-semibold text-slate-700 mb-1">Nama Madrasah</label>
+                <input type="text" id="prof-Nama_Madrasah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Nama Yayasan</label>
+                <input type="text" id="prof-Nama_Yayasan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+              <div class="md:col-span-3">
+                <label class="block font-semibold text-slate-700 mb-1">Alamat Madrasah</label>
+                <input type="text" id="prof-Alamat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+              <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Hari &amp; Tanggal Pelaksanaan E-Voting</label>
+                  <input type="text" id="prof-Tanggal_Pelaksanaan" placeholder="Contoh: Senin, 21 Desember 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Waktu Pelaksanaan</label>
+                  <input type="text" id="prof-Waktu_Pelaksanaan" placeholder="Contoh: 07.30 - 13.00 WIB" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                </div>
+              </div>
+              <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                <!-- Unggah Logo Madrasah -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <label class="block font-semibold text-slate-700 mb-2">Logo Madrasah (Unggah Gambar)</label>
+                  <input type="hidden" id="prof-URL_Logo_Madrasah">
+                  <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-xl bg-white border border-slate-300 flex items-center justify-center overflow-hidden shrink-0 p-1">
+                      <img id="prof-previewLogo" src="" alt="Logo" class="hidden w-full h-full object-contain">
+                      <i id="prof-iconLogo" class="fa-solid fa-mosque text-2xl text-slate-400"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <input type="file" id="prof-fileLogo" accept="image/*" onchange="previewGambarProfil(event, 'prof-previewLogo', 'prof-iconLogo')"
+                        class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-100 file:text-emerald-800 hover:file:bg-emerald-200 cursor-pointer">
+                      <p class="text-[11px] text-slate-400 mt-1">Format PNG/JPG transparan (maks. 2MB).</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Unggah Foto Bangunan MTs Cipasung -->
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <label class="block font-semibold text-slate-700 mb-2">Foto Bangunan MTs Cipasung (Background)</label>
+                  <input type="hidden" id="prof-URL_Bg_Madrasah">
+                  <div class="flex items-center gap-4">
+                    <div class="w-24 h-16 rounded-xl bg-white border border-slate-300 flex items-center justify-center overflow-hidden shrink-0">
+                      <img id="prof-previewBg" src="" alt="Background" class="hidden w-full h-full object-cover">
+                      <i id="prof-iconBg" class="fa-solid fa-image text-2xl text-slate-400"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <input type="file" id="prof-fileBg" accept="image/*" onchange="previewGambarProfil(event, 'prof-previewBg', 'prof-iconBg')"
+                        class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-100 file:text-emerald-800 hover:file:bg-emerald-200 cursor-pointer">
+                      <p class="text-[11px] text-slate-400 mt-1">Foto landscape/mendatar (maks. 3MB).</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pejabat Penandatangan -->
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-800 border-b pb-2 mb-4">Pejabat Penandatangan Resmi</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Nama Kepala Madrasah</label>
+                <input type="text" id="prof-Nama_Kepala" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">NIP Kepala Madrasah</label>
+                <input type="text" id="prof-NIP_Kepala" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Nama Wakil Kepala Bidang Kesiswaan</label>
+                <input type="text" id="prof-Nama_Waka_Kesiswaan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">NIP / PegID Waka Kesiswaan</label>
+                <input type="text" id="prof-NIP_Waka_Kesiswaan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Nama Pembina OSIM</label>
+                <input type="text" id="prof-Nama_Pembina_OSIM" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">NIP / PegID Pembina OSIM</label>
+                <input type="text" id="prof-NIP_Pembina_OSIM" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Nama Ketua Panitia</label>
+                <input type="text" id="prof-Nama_Ketua_Panitia" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">NIP / NIS Ketua Panitia</label>
+                <input type="text" id="prof-NIP_Ketua_Panitia" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow-md flex items-center gap-2 transition">
+              <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan Profil
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB PEMILIH -->
+      <div id="tab-pemilih" class="admin-tab hidden fade-in">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-2xl font-bold text-emerald-950">Manajemen Data Pemilih (DPT)</h2>
+            <p class="text-slate-500 text-sm">Kelola daftar pemilih, unggah Excel massal, serta cetak daftar hadir dan surat panggilan F4 (3 bagian).</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openModalPemilih()" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex items-center gap-2 shadow-sm">
+              <i class="fa-solid fa-user-plus"></i> Tambah Manual
+            </button>
+            <button onclick="downloadTemplateExcel()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 shadow-sm">
+              <i class="fa-solid fa-file-excel"></i> Template Excel
+            </button>
+            <label class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-2 shadow-sm cursor-pointer">
+              <i class="fa-solid fa-upload"></i> Unggah Massal
+              <input type="file" id="input-excel-pemilih" accept=".xlsx,.xls,.csv" onchange="handleUploadExcel(event)" class="hidden">
+            </label>
+          </div>
+        </div>
+
+        <!-- Bar Filter & Cetak -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-5 flex flex-col md:flex-row gap-3 items-center justify-between">
+          <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+            <input type="text" id="filter-pemilih-search" oninput="renderTabelPemilih()" placeholder="Cari NIS / Nama..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm w-full sm:w-56">
+            <select id="filter-pemilih-kelas" onchange="renderTabelPemilih()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+              <option value="">Semua Kelas</option>
+            </select>
+            <select id="filter-pemilih-status" onchange="renderTabelPemilih()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+              <option value="">Semua Status</option>
+              <option value="SUDAH">Sudah Memilih</option>
+              <option value="BELUM">Belum Memilih</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap gap-2 w-full md:w-auto justify-end">
+            <button onclick="cetakDaftarHadir()" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-2">
+              <i class="fa-solid fa-print"></i> Cetak Daftar Hadir
+            </button>
+            <button onclick="cetakSuratPanggilanF4()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold flex items-center gap-2">
+              <i class="fa-solid fa-envelope-open-text"></i> Cetak Surat Panggilan (F4 3-in-1)
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabel Pemilih -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-emerald-950 text-white text-xs uppercase">
+                <tr>
+                  <th class="px-4 py-3">No</th>
+                  <th class="px-4 py-3">NIS</th>
+                  <th class="px-4 py-3">Nama Lengkap</th>
+                  <th class="px-4 py-3">Kelas</th>
+                  <th class="px-4 py-3">L/P</th>
+                  <th class="px-4 py-3 text-center">OSIM</th>
+                  <th class="px-4 py-3 text-center">MPK</th>
+                  <th class="px-4 py-3 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-pemilih" class="divide-y divide-slate-100">
+                <tr><td colspan="8" class="text-center py-8 text-slate-400">Memuat data pemilih...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB KANDIDAT -->
+      <div id="tab-kandidat" class="admin-tab hidden fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-2xl font-bold text-emerald-950">Manajemen Kandidat OSIM &amp; MPK</h2>
+            <p class="text-slate-500 text-sm">Input data pasangan Ketua dan Wakil Ketua beserta foto, visi, dan misi.</p>
+          </div>
+          <button onclick="openModalKandidat()" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold flex items-center gap-2 shadow-sm">
+            <i class="fa-solid fa-plus"></i> Tambah Kandidat
+          </button>
+        </div>
+
+        <!-- Sub-Tab OSIM & MPK -->
+        <div class="flex gap-2 mb-5">
+          <button onclick="filterKandidatTab('OSIM')" id="btn-knd-OSIM" class="px-5 py-2 rounded-xl font-bold text-sm bg-emerald-800 text-white shadow-sm">Kandidat OSIM</button>
+          <button onclick="filterKandidatTab('MPK')" id="btn-knd-MPK" class="px-5 py-2 rounded-xl font-bold text-sm bg-white text-slate-600 border border-slate-200">Kandidat MPK</button>
+        </div>
+
+        <div id="grid-kandidat" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Kartu kandidat dirender via JS -->
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 4: BILIK SUARA PEMILIH (KERANGKA UNTUK TAHAP 4)                -->
+  <!-- =================================================================== -->
+  <section id="view-pemilih" class="hidden min-h-screen w-full bg-slate-50 flex flex-col">
+    <header class="bg-emerald-950 text-white px-6 py-4 shadow-md flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-box-ballot text-yellow-400 text-xl"></i>
+        <div>
+          <h2 class="font-bold text-sm sm:text-base">Bilik Suara Digital MTs Cipasung</h2>
+          <p id="pemilih-header-info" class="text-xs text-emerald-200">Pemilih: -</p>
+        </div>
+      </div>
+      <button onclick="logout()" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-xs sm:text-sm font-semibold transition">
+        Keluar
+      </button>
+    </header>
+    <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 fade-in">
+      
+      <!-- Indikator Langkah Pemilihan -->
+      <div id="bilik-stepper" class="flex items-center justify-center gap-3 sm:gap-6 mb-8">
+        <div id="step-ind-osim" class="flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow">
+          <span class="w-6 h-6 rounded-full bg-yellow-400 text-emerald-950 flex items-center justify-center font-extrabold">1</span>
+          <span>Pemilihan OSIM</span>
+        </div>
+        <div class="w-8 sm:w-14 h-1 bg-slate-300 rounded-full"></div>
+        <div id="step-ind-mpk" class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200 text-slate-500 text-xs sm:text-sm font-bold">
+          <span class="w-6 h-6 rounded-full bg-slate-300 text-slate-600 flex items-center justify-center font-extrabold">2</span>
+          <span>Pemilihan MPK</span>
+        </div>
+      </div>
+
+      <!-- Area Pemilihan Paslon -->
+      <div id="bilik-area-pilih">
+        <div class="text-center mb-8">
+          <h3 id="bilik-judul" class="text-2xl sm:text-3xl font-extrabold text-emerald-950">
+            Pemilihan Ketua &amp; Wakil Ketua OSIM
+          </h3>
+          <p class="text-slate-500 text-sm mt-1">
+            Silakan pelajari visi &amp; misi, lalu klik tombol <strong>Pilih Paslon Ini</strong> pada pasangan pilihan Anda.
+          </p>
+        </div>
+
+        <div id="bilik-kandidat-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Kartu kandidat dirender otomatis oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- Layar Terima Kasih (Selesai Memilih) -->
+      <div id="bilik-selesai" class="hidden max-w-lg mx-auto mt-8 bg-white rounded-3xl p-8 sm:p-10 border-2 border-emerald-600/30 shadow-xl text-center fade-in">
+        <div class="w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-4xl mb-5 shadow-inner">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h3 class="text-2xl font-extrabold text-emerald-950 mb-2">Terima Kasih!</h3>
+        <p class="text-slate-600 text-sm mb-6">
+          Hak suara Anda untuk pemilihan <strong>OSIM</strong> dan <strong>MPK</strong> Madrasah Tsanawiyah Cipasung telah berhasil direkam secara aman.
+        </p>
+
+        <!-- Stempel Digital -->
+        <div class="inline-block border-2 border-dashed border-emerald-700 bg-emerald-50 rounded-2xl px-6 py-3 mb-6">
+          <div class="text-xs font-bold uppercase tracking-widest text-emerald-800">Stempel Digital Sah</div>
+          <div id="stempel-nama" class="font-extrabold text-emerald-950 text-sm mt-1">-</div>
+          <div id="stempel-waktu" class="text-xs text-slate-500 mt-0.5">-</div>
+        </div>
+
+        <p class="text-xs text-slate-400 mb-5">
+          Halaman akan otomatis keluar dalam <strong id="countdown-logout" class="text-emerald-800 text-sm">10</strong> detik...
+        </p>
+
+        <button onclick="logout()" class="w-full py-3.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition">
+          <i class="fa-solid fa-right-from-bracket mr-2"></i> Keluar / Selesai Sekarang
+        </button>
+      </div>
+
+    </main>
+  </section>
+<!-- MODAL TAMBAH / EDIT PEMILIH -->
+  <div id="modal-pemilih" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
+      <h3 id="modal-pemilih-title" class="text-lg font-bold text-emerald-950 mb-4">Tambah Pemilih</h3>
+      <form id="form-pemilih" onsubmit="handleSimpanPemilih(event)" class="space-y-4 text-sm">
+        <input type="hidden" id="pemilih-is-edit" value="false">
+        <input type="hidden" id="pemilih-old-nis" value="">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">NIS (Username &amp; Password)</label>
+          <input type="text" id="pemilih-nis" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Nama Lengkap</label>
+          <input type="text" id="pemilih-nama" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Kelas</label>
+            <input type="text" id="pemilih-kelas" required placeholder="Contoh: 7A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Jenis Kelamin</label>
+            <select id="pemilih-jk" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+              <option value="L">Laki-laki (L)</option>
+              <option value="P">Perempuan (P)</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('modal-pemilih')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-semibold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 text-white font-bold">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT KANDIDAT -->
+  <div id="modal-kandidat" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl fade-in my-8">
+      <h3 id="modal-kandidat-title" class="text-lg font-bold text-emerald-950 mb-4">Tambah Kandidat</h3>
+      <form id="form-kandidat" onsubmit="handleSimpanKandidat(event)" class="space-y-4 text-sm">
+        <input type="hidden" id="knd-id" value="">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Kategori</label>
+            <select id="knd-kategori" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold">
+              <option value="OSIM">OSIM</option>
+              <option value="MPK">MPK</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nomor Urut</label>
+            <input type="number" id="knd-noUrut" min="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nama Calon Ketua</label>
+            <input type="text" id="knd-namaKetua" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Kelas Calon Ketua</label>
+            <input type="text" id="knd-kelasKetua" required placeholder="Contoh: 8A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nama Calon Wakil Ketua</label>
+            <input type="text" id="knd-namaWakil" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Kelas Calon Wakil Ketua</label>
+            <input type="text" id="knd-kelasWakil" required placeholder="Contoh: 7B" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Foto Pasangan Calon (Unggah Gambar)</label>
+          <input type="hidden" id="knd-urlFoto">
+          <div class="flex items-center gap-4">
+            <div class="w-20 h-20 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center overflow-hidden shrink-0">
+              <img id="knd-previewFoto" src="" alt="Preview" class="hidden w-full h-full object-cover">
+              <i id="knd-previewIcon" class="fa-solid fa-image text-2xl text-slate-400"></i>
+            </div>
+            <div class="flex-1">
+              <input type="file" id="knd-fileFoto" accept="image/*" onchange="previewFotoKandidat(event)"
+                class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-100 file:text-emerald-800 hover:file:bg-emerald-200 cursor-pointer">
+              <p class="text-[11px] text-slate-400 mt-1">Format JPG/PNG (maks. 2MB). Kosongkan saat edit jika tidak ingin mengganti foto.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Visi</label>
+          <textarea id="knd-visi" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Misi</label>
+          <textarea id="knd-misi" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-kandidat')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-semibold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 text-white font-bold">Simpan Kandidat</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(function() {});
+  // =========================================================================
+  // KONFIGURASI REST API & SERVICE WORKER PWA
+  // =========================================================================
+  const API_URL = "https://script.google.com/macros/s/AKfycbzIfH_dZhRSjt4Rw_Ds5XkQ2bHc30a9rxCGmAdQsqOlKKOwftSsxG99PVIQEyM8aE40bw/exec";
+
+  async function callApi(action, ...args) {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: action, args: args })
+    });
+    if (!response.ok) {
+      throw new Error("Koneksi server bermasalah (HTTP " + response.status + ")");
     }
-    window.location.replace("https://script.google.com/macros/s/AKfycbzIfH_dZhRSjt4Rw_Ds5XkQ2bHc30a9rxCGmAdQsqOlKKOwftSsxG99PVIQEyM8aE40bw/exec");
-  </script>
+    return await response.json();
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+
+  // =========================================================================
+  // STATE GLOBAL APLIKASI
+  // =========================================================================
+  let appProfil = {};
+  let currentUser = null;
+  let listPemilih = [];
+  let listKandidat = [];
+  let activeKndTab = "OSIM";
+  let bilikKandidat = [];
+  let logoutTimer = null;
+
+  let rcDataCache = null;
+  let chartOSIM = null;
+  let chartMPK = null;
+  let autoRefreshTimer = null;
+  let isAutoRefresh = true;
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const fy = document.getElementById("footer-year");
+    if (fy) fy.textContent = new Date().getFullYear();
+    loadProfilPublic();
+  });
+
+  // =========================================================================
+  // NAVIGASI, PROFIL PUBLIK, & AUTENTIKASI
+  // =========================================================================
+  function loadProfilPublic() {
+    callApi("getProfilPublic")
+      .then(function(res) {
+        if (res && res.success && res.data) {
+          appProfil = res.data;
+
+          const elNama = document.getElementById("welcome-nama-madrasah");
+          if (elNama && appProfil.Nama_Madrasah) {
+            elNama.textContent = appProfil.Nama_Madrasah;
+          }
+
+          const elTp = document.getElementById("welcome-tahun-pelajaran");
+          if (elTp && appProfil.Tahun_Pelajaran) {
+            elTp.innerHTML = "Tahun Pelajaran " + appProfil.Tahun_Pelajaran + " &bull; Jujur, Adil, Langsung, Umum, Bebas, dan Rahasia";
+          }
+
+          if (appProfil.URL_Logo_Madrasah && appProfil.URL_Logo_Madrasah.trim() !== "") {
+            const img = document.getElementById("welcome-logo-img");
+            const fallback = document.getElementById("welcome-logo-fallback");
+            if (img) {
+              img.src = appProfil.URL_Logo_Madrasah.trim();
+              img.classList.remove("hidden");
+            }
+            if (fallback) fallback.classList.add("hidden");
+          }
+
+          if (appProfil.URL_Bg_Madrasah && appProfil.URL_Bg_Madrasah.trim() !== "") {
+            const bgUrl = "url('" + appProfil.URL_Bg_Madrasah.trim() + "')";
+            const vw = document.getElementById("view-welcome");
+            const vl = document.getElementById("view-login");
+            if (vw) vw.style.backgroundImage = bgUrl;
+            if (vl) vl.style.backgroundImage = bgUrl;
+          }
+        }
+      })
+      .catch(function(err) {
+        console.error("Gagal memuat profil publik:", err);
+      });
+  }
+
+  function showView(viewId) {
+    ["view-welcome", "view-login", "view-admin", "view-pemilih"].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    });
+    const target = document.getElementById(viewId);
+    if (target) target.classList.remove("hidden");
+
+    if (viewId === "view-login") {
+      const inputUser = document.getElementById("login-username");
+      if (inputUser) inputUser.focus();
+    }
+  }
+
+  function togglePassword() {
+    const input = document.getElementById("login-password");
+    const icon = document.getElementById("eye-icon");
+    if (!input || !icon) return;
+    if (input.type === "password") {
+      input.type = "text";
+      icon.classList.replace("fa-eye", "fa-eye-slash");
+    } else {
+      input.type = "password";
+      icon.classList.replace("fa-eye-slash", "fa-eye");
+    }
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const username = document.getElementById("login-username").value.trim();
+    const password = document.getElementById("login-password").value.trim();
+
+    setLoginLoading(true);
+
+    callApi("prosesLogin", username, password)
+      .then(function(res) {
+        setLoginLoading(false);
+        if (res && res.success) {
+          currentUser = res.user;
+          document.getElementById("form-login").reset();
+
+          Swal.fire({
+            icon: "success",
+            title: "Berhasil Masuk",
+            text: res.message,
+            timer: 1400,
+            showConfirmButton: false
+          }).then(function() {
+            if (res.role === "ADMIN") {
+              showView("view-admin");
+              loadRealCount();
+              startAutoRefresh();
+            } else if (res.role === "PEMILIH") {
+              document.getElementById("pemilih-header-info").textContent =
+                currentUser.nama + " (" + currentUser.nis + ") - Kelas " + currentUser.kelas;
+              showView("view-pemilih");
+              initBilikSuara();
+            }
+          });
+        } else {
+          Swal.fire({
+            icon: "error",
+            title: "Login Gagal",
+            text: res ? res.message : "Terjadi kesalahan saat verifikasi.",
+            confirmButtonColor: "#065f46"
+          });
+        }
+      })
+      .catch(function(err) {
+        setLoginLoading(false);
+        Swal.fire({
+          icon: "error",
+          title: "Kesalahan Koneksi",
+          text: err.message,
+          confirmButtonColor: "#065f46"
+        });
+      });
+  }
+
+  function setLoginLoading(isLoading) {
+    const btn = document.getElementById("btn-login-submit");
+    const text = document.getElementById("btn-login-text");
+    const spinner = document.getElementById("btn-login-spinner");
+    if (btn) btn.disabled = isLoading;
+    if (text) text.textContent = isLoading ? "Memverifikasi..." : "Masuk Sekarang";
+    if (spinner) spinner.classList.toggle("hidden", !isLoading);
+  }
+
+  function switchAdminTab(tabId, btnEl) {
+    document.querySelectorAll(".admin-tab").forEach(function(el) { el.classList.add("hidden"); });
+    const target = document.getElementById(tabId);
+    if (target) target.classList.remove("hidden");
+
+    document.querySelectorAll(".nav-item").forEach(function(el) { el.classList.remove("active"); });
+    if (btnEl) btnEl.classList.add("active");
+
+    if (tabId === "tab-dashboard" || tabId === "tab-hasil") loadRealCount();
+    if (tabId === "tab-profil") populateFormProfil();
+    if (tabId === "tab-pemilih") loadPemilihAdmin();
+    if (tabId === "tab-kandidat") loadKandidatAdmin();
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("hidden");
+  }
+
+  function logout() {
+    if (logoutTimer) clearInterval(logoutTimer);
+    if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+    currentUser = null;
+    showView("view-welcome");
+  }
+
+  // =========================================================================
+  // MODUL 1: PROFIL MADRASAH
+  // =========================================================================
+  const PROFIL_FIELDS = [
+    "NPSN", "NSM", "Nama_Madrasah", "Nama_Yayasan", "Alamat", "Tahun_Pelajaran",
+    "Nama_Kepala", "NIP_Kepala", "Nama_Waka_Kesiswaan", "NIP_Waka_Kesiswaan",
+    "Nama_Pembina_OSIM", "NIP_Pembina_OSIM", "Nama_Ketua_Panitia", "NIP_Ketua_Panitia",
+    "URL_Logo_Madrasah", "URL_Bg_Madrasah", "Status_Pemilihan",
+    "Tanggal_Pelaksanaan", "Waktu_Pelaksanaan"
+  ];
+
+  function previewGambarProfil(e, imgId, iconId) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const img = document.getElementById(imgId);
+      const icon = document.getElementById(iconId);
+      if (img) {
+        img.src = evt.target.result;
+        img.classList.remove("hidden");
+      }
+      if (icon) icon.classList.add("hidden");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function populateFormProfil() {
+    PROFIL_FIELDS.forEach(function(f) {
+      const el = document.getElementById("prof-" + f);
+      if (el) el.value = appProfil[f] || "";
+    });
+
+    const fileLogo = document.getElementById("prof-fileLogo");
+    const fileBg = document.getElementById("prof-fileBg");
+    if (fileLogo) fileLogo.value = "";
+    if (fileBg) fileBg.value = "";
+
+    const imgLogo = document.getElementById("prof-previewLogo");
+    const iconLogo = document.getElementById("prof-iconLogo");
+    if (imgLogo && iconLogo) {
+      if (appProfil.URL_Logo_Madrasah && appProfil.URL_Logo_Madrasah.trim() !== "") {
+        imgLogo.src = appProfil.URL_Logo_Madrasah.trim();
+        imgLogo.classList.remove("hidden");
+        iconLogo.classList.add("hidden");
+      } else {
+        imgLogo.classList.add("hidden");
+        iconLogo.classList.remove("hidden");
+      }
+    }
+
+    const imgBg = document.getElementById("prof-previewBg");
+    const iconBg = document.getElementById("prof-iconBg");
+    if (imgBg && iconBg) {
+      if (appProfil.URL_Bg_Madrasah && appProfil.URL_Bg_Madrasah.trim() !== "") {
+        imgBg.src = appProfil.URL_Bg_Madrasah.trim();
+        imgBg.classList.remove("hidden");
+        iconBg.classList.add("hidden");
+      } else {
+        imgBg.classList.add("hidden");
+        iconBg.classList.remove("hidden");
+      }
+    }
+  }
+
+  function uploadFileHelper(file, fileName) {
+    return new Promise(function(resolve, reject) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        callApi("uploadFotoKeDrive", evt.target.result, fileName)
+          .then(function(res) {
+            if (res && res.success) resolve(res.url);
+            else reject(new Error(res ? res.message : "Gagal unggah gambar."));
+          })
+          .catch(function(err) { reject(err); });
+      };
+      reader.onerror = function() { reject(new Error("Gagal membaca file gambar.")); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleSimpanProfil(e) {
+    e.preventDefault();
+    const payload = {};
+    PROFIL_FIELDS.forEach(function(f) {
+      const el = document.getElementById("prof-" + f);
+      if (el) payload[f] = el.value.trim();
+    });
+
+    const inputLogo = document.getElementById("prof-fileLogo");
+    const inputBg = document.getElementById("prof-fileBg");
+    const fileLogo = inputLogo ? inputLogo.files[0] : null;
+    const fileBg = inputBg ? inputBg.files[0] : null;
+
+    if (fileLogo && fileLogo.size > 2 * 1024 * 1024) {
+      return Swal.fire("Ukuran Terlalu Besar", "Maksimal ukuran Logo adalah 2 MB.", "warning");
+    }
+    if (fileBg && fileBg.size > 3 * 1024 * 1024) {
+      return Swal.fire("Ukuran Terlalu Besar", "Maksimal ukuran Foto Bangunan adalah 3 MB.", "warning");
+    }
+
+    Swal.fire({ title: "Menyimpan Profil & Mengunggah Gambar...", allowOutsideClick: false, didOpen: function() { Swal.showLoading(); } });
+
+    try {
+      if (fileLogo) {
+        payload.URL_Logo_Madrasah = await uploadFileHelper(fileLogo, "Logo_Madrasah_" + Date.now() + ".png");
+      }
+      if (fileBg) {
+        payload.URL_Bg_Madrasah = await uploadFileHelper(fileBg, "Bg_MTs_Cipasung_" + Date.now() + ".jpg");
+      }
+
+      const res = await callApi("simpanProfil", payload);
+      if (res && res.success) {
+        appProfil = payload;
+        populateFormProfil();
+        loadProfilPublic();
+        Swal.fire({ icon: "success", title: "Berhasil", text: res.message, timer: 1500, showConfirmButton: false });
+      } else {
+        Swal.fire("Gagal", res ? res.message : "Gagal menyimpan profil.", "error");
+      }
+    } catch (err) {
+      Swal.fire("Gagal", err.message, "error");
+    }
+  }
+
+  // =========================================================================
+  // MODUL 2: MANAJEMEN PEMILIH, EXCEL, & CETAK (DENGAN QR CODE)
+  // =========================================================================
+  function loadPemilihAdmin() {
+    callApi("getPemilihList")
+      .then(function(res) {
+        if (res && res.success) {
+          listPemilih = res.data || [];
+          populateFilterKelas();
+          renderTabelPemilih();
+        }
+      });
+  }
+
+  function populateFilterKelas() {
+    const select = document.getElementById("filter-pemilih-kelas");
+    if (!select) return;
+    const currentVal = select.value;
+    const kelasSet = [...new Set(listPemilih.map(function(p) { return p.kelas; }))].sort();
+    select.innerHTML = '<option value="">Semua Kelas</option>' +
+      kelasSet.map(function(k) { return '<option value="' + k + '">' + k + '</option>'; }).join("");
+    select.value = currentVal;
+  }
+
+  function getFilteredPemilih() {
+    const q = document.getElementById("filter-pemilih-search").value.toLowerCase();
+    const kls = document.getElementById("filter-pemilih-kelas").value;
+    const sts = document.getElementById("filter-pemilih-status").value;
+
+    return listPemilih.filter(function(p) {
+      const matchQ = p.nis.toLowerCase().includes(q) || p.nama.toLowerCase().includes(q);
+      const matchK = !kls || p.kelas === kls;
+      const sudahKeduanya = p.statusOSIM === "SUDAH" && p.statusMPK === "SUDAH";
+      const matchS = !sts || (sts === "SUDAH" ? sudahKeduanya : !sudahKeduanya);
+      return matchQ && matchK && matchS;
+    });
+  }
+
+  function renderTabelPemilih() {
+    const tbody = document.getElementById("tbody-pemilih");
+    if (!tbody) return;
+    const filtered = getFilteredPemilih();
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" class="text-center py-8 text-slate-400">Tidak ada data pemilih.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(function(p, idx) {
+      const clsOsim = p.statusOSIM === "SUDAH" ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-500";
+      const clsMpk = p.statusMPK === "SUDAH" ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-500";
+      return '<tr class="hover:bg-slate-50">' +
+        '<td class="px-4 py-3">' + (idx + 1) + '</td>' +
+        '<td class="px-4 py-3 font-mono font-semibold text-emerald-900">' + p.nis + '</td>' +
+        '<td class="px-4 py-3 font-medium">' + p.nama + '</td>' +
+        '<td class="px-4 py-3">' + p.kelas + '</td>' +
+        '<td class="px-4 py-3">' + p.jk + '</td>' +
+        '<td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold ' + clsOsim + '">' + p.statusOSIM + '</span></td>' +
+        '<td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold ' + clsMpk + '">' + p.statusMPK + '</span></td>' +
+        '<td class="px-4 py-3 text-center space-x-2">' +
+          '<button onclick="openModalPemilihByNis(\'' + p.nis + '\')" class="text-blue-600 hover:text-blue-800"><i class="fa-solid fa-pen-to-square"></i></button>' +
+          '<button onclick="handleHapusPemilih(\'' + p.nis + '\')" class="text-red-600 hover:text-red-800"><i class="fa-solid fa-trash"></i></button>' +
+        '</td>' +
+      '</tr>';
+    }).join("");
+  }
+
+  function openModalPemilihByNis(nis) {
+    const p = listPemilih.find(function(item) { return item.nis === nis; }) || null;
+    openModalPemilih(p);
+  }
+
+  function openModalPemilih(p) {
+    document.getElementById("modal-pemilih-title").textContent = p ? "Edit Data Pemilih" : "Tambah Pemilih Baru";
+    document.getElementById("pemilih-is-edit").value = p ? "true" : "false";
+    document.getElementById("pemilih-old-nis").value = p ? p.nis : "";
+    document.getElementById("pemilih-nis").value = p ? p.nis : "";
+    document.getElementById("pemilih-nama").value = p ? p.nama : "";
+    document.getElementById("pemilih-kelas").value = p ? p.kelas : "";
+    document.getElementById("pemilih-jk").value = p ? p.jk : "L";
+    document.getElementById("modal-pemilih").classList.remove("hidden");
+  }
+
+  function handleSimpanPemilih(e) {
+    e.preventDefault();
+    const isEdit = document.getElementById("pemilih-is-edit").value === "true";
+    const oldNis = document.getElementById("pemilih-old-nis").value;
+    const data = {
+      nis: document.getElementById("pemilih-nis").value.trim(),
+      nama: document.getElementById("pemilih-nama").value.trim(),
+      kelas: document.getElementById("pemilih-kelas").value.trim(),
+      jk: document.getElementById("pemilih-jk").value
+    };
+
+    Swal.fire({ title: "Menyimpan...", allowOutsideClick: false, didOpen: function() { Swal.showLoading(); } });
+    callApi("simpanPemilih", data, isEdit, oldNis)
+      .then(function(res) {
+        if (res && res.success) {
+          closeModal("modal-pemilih");
+          loadPemilihAdmin();
+          Swal.fire({ icon: "success", title: "Berhasil", text: res.message, timer: 1400, showConfirmButton: false });
+        } else {
+          Swal.fire("Gagal", res ? res.message : "Gagal menyimpan.", "error");
+        }
+      })
+      .catch(function(err) { Swal.fire("Error", err.message, "error"); });
+  }
+
+  function handleHapusPemilih(nis) {
+    Swal.fire({
+      title: "Hapus Pemilih?",
+      text: "Data pemilih dengan NIS " + nis + " akan dihapus permanen.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#dc2626",
+      confirmButtonText: "Ya, Hapus"
+    }).then(function(result) {
+      if (result.isConfirmed) {
+        callApi("hapusPemilih", nis)
+          .then(function(res) {
+            if (res && res.success) {
+              loadPemilihAdmin();
+              Swal.fire("Terhapus!", res.message, "success");
+            } else {
+              Swal.fire("Gagal", res ? res.message : "Gagal menghapus.", "error");
+            }
+          })
+          .catch(function(err) { Swal.fire("Error", err.message, "error"); });
+      }
+    });
+  }
+
+  function downloadTemplateExcel() {
+    const ws = XLSX.utils.aoa_to_sheet([
+      ["NIS", "Nama_Lengkap", "Kelas", "Jenis_Kelamin"],
+      ["0012345678", "Ahmad Fauzi", "7A", "L"],
+      ["0012345679", "Siti Rahmawati", "7A", "P"]
+    ]);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Template_Pemilih");
+    XLSX.writeFile(wb, "Template_Pemilih_MTs_Cipasung.xlsx");
+  }
+
+  function handleUploadExcel(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const data = new Uint8Array(evt.target.result);
+      const wb = XLSX.read(data, { type: "array" });
+      const sheet = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(sheet, { raw: false });
+
+      const formatted = rows.map(function(r) {
+        return {
+          nis: String(r.NIS || r.nis || "").trim(),
+          nama: String(r.Nama_Lengkap || r.Nama || r.nama || "").trim(),
+          kelas: String(r.Kelas || r.kelas || "").trim(),
+          jk: String(r.Jenis_Kelamin || r.JK || r.jk || "L").trim()
+        };
+      }).filter(function(x) { return x.nis && x.nama; });
+
+      Swal.fire({ title: "Mengunggah " + formatted.length + " pemilih...", allowOutsideClick: false, didOpen: function() { Swal.showLoading(); } });
+      callApi("uploadMassalPemilih", formatted)
+        .then(function(res) {
+          document.getElementById("input-excel-pemilih").value = "";
+          loadPemilihAdmin();
+          Swal.fire(res.success ? "Selesai" : "Gagal", res.message, res.success ? "success" : "error");
+        })
+        .catch(function(err) { Swal.fire("Error", err.message, "error"); });
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function buatUrlQR(dokumen, jabatan, nama, nip) {
+    const teks = "SAH - " + dokumen + " | " + (appProfil.Nama_Madrasah || "MTs Cipasung") +
+      " (TP " + (appProfil.Tahun_Pelajaran || "-") + ") | Ditandatangani oleh: " +
+      jabatan + " - " + (nama || "-") + " (NIP/ID: " + (nip || "-") + ")";
+    return "https://api.qrserver.com/v1/create-qr-code/?size=150x150&margin=2&data=" + encodeURIComponent(teks);
+  }
+
+  function cetakDaftarHadir() {
+    const data = getFilteredPemilih();
+    if (data.length === 0) return Swal.fire("Info", "Tidak ada data pemilih untuk dicetak.", "info");
+    const klsLabel = document.getElementById("filter-pemilih-kelas").value || "Semua Kelas";
+
+    const qrKepala = buatUrlQR("Daftar Hadir Kelas " + klsLabel, "Kepala Madrasah", appProfil.Nama_Kepala, appProfil.NIP_Kepala);
+    const qrPanitia = buatUrlQR("Daftar Hadir Kelas " + klsLabel, "Ketua Panitia", appProfil.Nama_Ketua_Panitia, appProfil.NIP_Ketua_Panitia);
+
+    const rowsHtml = data.map(function(p, i) {
+      const pad = i % 2 === 0 ? "8px" : "45%";
+      return '<tr>' +
+        '<td style="text-align:center;">' + (i + 1) + '</td>' +
+        '<td style="text-align:center;">' + p.nis + '</td>' +
+        '<td>' + p.nama + '</td>' +
+        '<td style="text-align:center;">' + p.kelas + '</td>' +
+        '<td style="text-align:center;">' + p.jk + '</td>' +
+        '<td style="padding-left:' + pad + ';">' + (i + 1) + '. ............</td>' +
+      '</tr>';
+    }).join("");
+
+    const win = window.open("", "_blank");
+    win.document.write(
+      '<html><head><title>Daftar Hadir Pemilih - ' + klsLabel + '</title>' +
+      '<style>' +
+        '@page { size: A4; margin: 15mm; }' +
+        'body { font-family: Arial, sans-serif; font-size: 11px; color: #000; }' +
+        '.kop { text-align: center; border-bottom: 3px double #000; padding-bottom: 8px; margin-bottom: 12px; }' +
+        '.kop h2, .kop h3, .kop p { margin: 2px 0; }' +
+        'table { width: 100%; border-collapse: collapse; margin-top: 10px; }' +
+        'th, td { border: 1px solid #000; padding: 6px 8px; }' +
+        'th { background: #eee; }' +
+        '.ttd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 25px; text-align: center; page-break-inside: avoid; }' +
+        '.qr-box { margin: 6px auto; width: 62px; height: 62px; }' +
+        '.qr-box img { width: 100%; height: 100%; display: block; }' +
+      '</style></head><body>' +
+      '<div class="kop">' +
+        '<h3>' + (appProfil.Nama_Yayasan || '') + '</h3>' +
+        '<h2>' + (appProfil.Nama_Madrasah || 'MADRASAH TSANAWIYAH CIPASUNG') + '</h2>' +
+        '<p>' + (appProfil.Alamat || '') + ' | NPSN: ' + (appProfil.NPSN || '-') + ' | NSM: ' + (appProfil.NSM || '-') + '</p>' +
+      '</div>' +
+      '<div style="text-align:center; font-weight:bold; font-size:13px; margin-bottom:8px;">' +
+        'DAFTAR HADIR PEMILIHAN KETUA &amp; WAKIL KETUA OSIM DAN MPK<br>' +
+        'TAHUN PELAJARAN ' + (appProfil.Tahun_Pelajaran || '') + ' &mdash; KELAS: ' + klsLabel +
+      '</div>' +
+      '<table>' +
+        '<thead><tr><th width="5%">No</th><th width="16%">NIS</th><th>Nama Lengkap</th><th width="10%">Kelas</th><th width="6%">L/P</th><th width="25%">Tanda Tangan</th></tr></thead>' +
+        '<tbody>' + rowsHtml + '</tbody>' +
+      '</table>' +
+      '<div class="ttd-grid">' +
+        '<div>Mengetahui,<br>Kepala Madrasah<div class="qr-box"><img src="' + qrKepala + '" alt="QR Kepala"></div><b><u>' + (appProfil.Nama_Kepala || '') + '</u></b><br>NIP. ' + (appProfil.NIP_Kepala || '-') + '</div>' +
+        '<div>Cipasung, ' + (appProfil.Tanggal_Pelaksanaan || '...............................') + '<br>Ketua Panitia<div class="qr-box"><img src="' + qrPanitia + '" alt="QR Panitia"></div><b><u>' + (appProfil.Nama_Ketua_Panitia || '') + '</u></b><br>NIP/NIS. ' + (appProfil.NIP_Ketua_Panitia || '-') + '</div>' +
+      '</div>' +
+      '<scr' + 'ipt>window.onload = function() { setTimeout(function(){ window.print(); }, 500); };</scr' + 'ipt></body></html>'
+    );
+    win.document.close();
+  }
+
+  function cetakSuratPanggilanF4() {
+    const data = getFilteredPemilih();
+    if (data.length === 0) return Swal.fire("Info", "Tidak ada data pemilih untuk dicetak.", "info");
+
+    const qrKepala = buatUrlQR("Kartu Pemilih OSIM & MPK", "Kepala Madrasah", appProfil.Nama_Kepala, appProfil.NIP_Kepala);
+    const qrWaka = buatUrlQR("Kartu Pemilih OSIM & MPK", "Waka Kesiswaan", appProfil.Nama_Waka_Kesiswaan, appProfil.NIP_Waka_Kesiswaan);
+    const qrPembina = buatUrlQR("Kartu Pemilih OSIM & MPK", "Pembina OSIM", appProfil.Nama_Pembina_OSIM, appProfil.NIP_Pembina_OSIM);
+    const qrPanitia = buatUrlQR("Kartu Pemilih OSIM & MPK", "Ketua Panitia", appProfil.Nama_Ketua_Panitia, appProfil.NIP_Ketua_Panitia);
+
+    let pagesHtml = "";
+    for (let i = 0; i < data.length; i += 3) {
+      const chunk = data.slice(i, i + 3);
+      const cardsHtml = chunk.map(function(p) {
+        return '<div class="surat-box">' +
+          '<div class="kop-mini">' +
+            '<div style="font-size:9px; font-weight:bold;">' + (appProfil.Nama_Yayasan || '') + '</div>' +
+            '<div style="font-size:11px; font-weight:bold;">PANITIA PEMILIHAN OSIM &amp; MPK ' + (appProfil.Nama_Madrasah || 'MTs CIPASUNG') + '</div>' +
+            '<div style="font-size:8px;">' + (appProfil.Alamat || '') + '</div>' +
+          '</div>' +
+          '<div style="text-align:center; font-weight:bold; font-size:9.5px; text-decoration:underline; margin:2px 0;">' +
+            'SURAT PANGGILAN / KARTU PEMILIH (TP ' + (appProfil.Tahun_Pelajaran || '') + ')' +
+          '</div>' +
+          '<table class="info-tbl">' +
+            '<tr><td width="18%">Nama Pemilih</td><td width="37%">: <b>' + p.nama + '</b></td><td width="18%">Username / NIS</td><td width="27%">: <b>' + p.nis + '</b></td></tr>' +
+            '<tr><td>Kelas / JK</td><td>: ' + p.kelas + ' (' + p.jk + ')</td><td>Password</td><td>: <b>' + p.nis + '</b></td></tr>' +
+            '<tr><td>Hari / Tanggal</td><td>: <b>' + (appProfil.Tanggal_Pelaksanaan || '............................') + '</b></td><td>Waktu</td><td>: <b>' + (appProfil.Waktu_Pelaksanaan || '............................') + '</b></td></tr>' +
+          '</table>' +
+          '<div style="font-size:8px; margin:2px 0;">' +
+            'Dimohon kehadirannya untuk menggunakan hak pilih pada Pemilihan Ketua &amp; Wakil Ketua OSIM dan MPK dengan membawa surat ini.' +
+          '</div>' +
+          '<div class="ttd-4">' +
+            '<div>Kepala Madrasah<div class="qr-mini"><img src="' + qrKepala + '"></div><b>' + (appProfil.Nama_Kepala || '') + '</b><br>NIP. ' + (appProfil.NIP_Kepala || '-') + '</div>' +
+            '<div>Waka Kesiswaan<div class="qr-mini"><img src="' + qrWaka + '"></div><b>' + (appProfil.Nama_Waka_Kesiswaan || '') + '</b><br>NIP. ' + (appProfil.NIP_Waka_Kesiswaan || '-') + '</div>' +
+            '<div>Pembina OSIM<div class="qr-mini"><img src="' + qrPembina + '"></div><b>' + (appProfil.Nama_Pembina_OSIM || '') + '</b><br>NIP. ' + (appProfil.NIP_Pembina_OSIM || '-') + '</div>' +
+            '<div>Ketua Panitia<div class="qr-mini"><img src="' + qrPanitia + '"></div><b>' + (appProfil.Nama_Ketua_Panitia || '') + '</b><br>' + (appProfil.NIP_Ketua_Panitia || '-') + '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+
+      pagesHtml += '<div class="f4-page">' + cardsHtml + '</div>';
+    }
+
+    const win = window.open("", "_blank");
+    win.document.write(
+      '<html><head><title>Surat Panggilan Pemilih (F4 3-in-1)</title>' +
+      '<style>' +
+        '@page { size: 215mm 330mm; margin: 8mm 10mm; }' +
+        'body { font-family: Arial, sans-serif; margin: 0; padding: 0; color: #000; }' +
+        '.f4-page { width: 195mm; height: 312mm; display: flex; flex-direction: column; justify-content: flex-start; page-break-after: always; }' +
+        '.surat-box { height: 100mm; box-sizing: border-box; border: 1px solid #000; border-bottom: 1.5px dashed #444; padding: 5px 10px; margin-bottom: 4mm; display: flex; flex-direction: column; justify-content: space-between; }' +
+        '.kop-mini { text-align: center; border-bottom: 2px double #000; padding-bottom: 2px; }' +
+        '.info-tbl { width: 100%; font-size: 9px; border-collapse: collapse; margin: 1px 0; }' +
+        '.info-tbl td { padding: 1px 2px; }' +
+        '.ttd-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; font-size: 7px; line-height: 1.15; }' +
+        '.qr-mini { width: 34px; height: 34px; margin: 2px auto; }' +
+        '.qr-mini img { width: 100%; height: 100%; display: block; }' +
+      '</style></head><body>' + pagesHtml +
+      '<scr' + 'ipt>window.onload = function() { setTimeout(function(){ window.print(); }, 600); };</scr' + 'ipt></body></html>'
+    );
+    win.document.close();
+  }
+
+  // =========================================================================
+  // MODUL 3: MANAJEMEN KANDIDAT OSIM & MPK
+  // =========================================================================
+  function loadKandidatAdmin() {
+    callApi("getKandidatList")
+      .then(function(res) {
+        if (res && res.success) {
+          listKandidat = res.data || [];
+          renderGridKandidat();
+        }
+      });
+  }
+
+  function filterKandidatTab(kat) {
+    activeKndTab = kat;
+    document.getElementById("btn-knd-OSIM").className = kat === "OSIM"
+      ? "px-5 py-2 rounded-xl font-bold text-sm bg-emerald-800 text-white shadow-sm"
+      : "px-5 py-2 rounded-xl font-bold text-sm bg-white text-slate-600 border border-slate-200";
+    document.getElementById("btn-knd-MPK").className = kat === "MPK"
+      ? "px-5 py-2 rounded-xl font-bold text-sm bg-emerald-800 text-white shadow-sm"
+      : "px-5 py-2 rounded-xl font-bold text-sm bg-white text-slate-600 border border-slate-200";
+    renderGridKandidat();
+  }
+
+  function renderGridKandidat() {
+    const grid = document.getElementById("grid-kandidat");
+    if (!grid) return;
+    const filtered = listKandidat.filter(function(k) { return k.kategori === activeKndTab; });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-400">Belum ada kandidat untuk kategori ' + activeKndTab + '.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(function(k) {
+      const imgHtml = k.urlFoto
+        ? '<img src="' + k.urlFoto + '" class="w-full h-full object-cover">'
+        : '<i class="fa-solid fa-users text-5xl text-emerald-700"></i>';
+      return '<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">' +
+        '<div class="relative h-52 bg-emerald-950 flex items-center justify-center">' +
+          imgHtml +
+          '<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-yellow-400 text-emerald-950 font-extrabold text-sm shadow">No. Urut ' + k.noUrut + '</span>' +
+        '</div>' +
+        '<div class="p-5 flex-1 flex flex-col">' +
+          '<div class="mb-3">' +
+            '<p class="text-xs text-slate-500 uppercase font-bold">Calon Ketua</p>' +
+            '<h4 class="font-bold text-emerald-950">' + k.namaKetua + ' <span class="text-xs font-normal text-slate-500">(' + k.kelasKetua + ')</span></h4>' +
+          '</div>' +
+          '<div class="mb-4">' +
+            '<p class="text-xs text-slate-500 uppercase font-bold">Calon Wakil Ketua</p>' +
+            '<h4 class="font-bold text-emerald-950">' + k.namaWakil + ' <span class="text-xs font-normal text-slate-500">(' + k.kelasWakil + ')</span></h4>' +
+          '</div>' +
+          '<div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl mb-4 flex-1"><strong>Visi:</strong> ' + k.visi + '</div>' +
+          '<div class="flex gap-2 pt-2 border-t border-slate-100">' +
+            '<button onclick="openModalKandidatById(\'' + k.id + '\')" class="flex-1 py-2 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 font-bold text-xs">Edit</button>' +
+            '<button onclick="handleHapusKandidat(\'' + k.id + '\', \'' + k.kategori + '\', \'' + k.noUrut + '\')" class="flex-1 py-2 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 font-bold text-xs">Hapus</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function openModalKandidatById(id) {
+    const k = listKandidat.find(function(item) { return item.id === id; }) || null;
+    openModalKandidat(k);
+  }
+
+  function previewFotoKandidat(e) {
+    const file = e.target.files[0];
+    const img = document.getElementById("knd-previewFoto");
+    const icon = document.getElementById("knd-previewIcon");
+    if (file && img && icon) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        img.src = evt.target.result;
+        img.classList.remove("hidden");
+        icon.classList.add("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function openModalKandidat(k) {
+    document.getElementById("modal-kandidat-title").textContent = k ? "Edit Kandidat" : "Tambah Kandidat Baru";
+    document.getElementById("knd-id").value = k ? k.id : "";
+    document.getElementById("knd-kategori").value = k ? k.kategori : activeKndTab;
+    document.getElementById("knd-noUrut").value = k ? k.noUrut : "";
+    document.getElementById("knd-namaKetua").value = k ? k.namaKetua : "";
+    document.getElementById("knd-kelasKetua").value = k ? k.kelasKetua : "";
+    document.getElementById("knd-namaWakil").value = k ? k.namaWakil : "";
+    document.getElementById("knd-kelasWakil").value = k ? k.kelasWakil : "";
+    document.getElementById("knd-urlFoto").value = k ? k.urlFoto : "";
+    document.getElementById("knd-visi").value = k ? k.visi : "";
+    document.getElementById("knd-misi").value = k ? k.misi : "";
+
+    const fileInput = document.getElementById("knd-fileFoto");
+    if (fileInput) fileInput.value = "";
+
+    const img = document.getElementById("knd-previewFoto");
+    const icon = document.getElementById("knd-previewIcon");
+    if (img && icon) {
+      if (k && k.urlFoto) {
+        img.src = k.urlFoto;
+        img.classList.remove("hidden");
+        icon.classList.add("hidden");
+      } else {
+        img.src = "";
+        img.classList.add("hidden");
+        icon.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("modal-kandidat").classList.remove("hidden");
+  }
+
+  function handleSimpanKandidat(e) {
+    e.preventDefault();
+    const fileInput = document.getElementById("knd-fileFoto");
+    const file = fileInput ? fileInput.files[0] : null;
+
+    const data = {
+      id: document.getElementById("knd-id").value,
+      kategori: document.getElementById("knd-kategori").value,
+      noUrut: document.getElementById("knd-noUrut").value,
+      namaKetua: document.getElementById("knd-namaKetua").value.trim(),
+      kelasKetua: document.getElementById("knd-kelasKetua").value.trim(),
+      namaWakil: document.getElementById("knd-namaWakil").value.trim(),
+      kelasWakil: document.getElementById("knd-kelasWakil").value.trim(),
+      urlFoto: document.getElementById("knd-urlFoto").value.trim(),
+      visi: document.getElementById("knd-visi").value.trim(),
+      misi: document.getElementById("knd-misi").value.trim()
+    };
+
+    if (file) {
+      if (file.size > 2 * 1024 * 1024) {
+        return Swal.fire("Ukuran Terlalu Besar", "Maksimal ukuran foto adalah 2 MB.", "warning");
+      }
+      Swal.fire({ title: "Mengunggah Foto...", allowOutsideClick: false, didOpen: function() { Swal.showLoading(); } });
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const base64 = evt.target.result;
+        const fileName = "Paslon_" + data.kategori + "_" + data.noUrut + "_" + Date.now() + ".jpg";
+
+        callApi("uploadFotoKeDrive", base64, fileName)
+          .then(function(upRes) {
+            if (upRes && upRes.success) {
+              data.urlFoto = upRes.url;
+              kirimDataKandidat(data);
+            } else {
+              Swal.fire("Gagal Unggah Foto", upRes ? upRes.message : "Terjadi kesalahan.", "error");
+            }
+          })
+          .catch(function(err) {
+            Swal.fire("Error Unggah", err.message, "error");
+          });
+      };
+      reader.readAsDataURL(file);
+    } else {
+      Swal.fire({ title: "Menyimpan Kandidat...", allowOutsideClick: false, didOpen: function() { Swal.showLoading(); } });
+      kirimDataKandidat(data);
+    }
+  }
+
+  function kirimDataKandidat(data) {
+    callApi("simpanKandidat", data)
+      .then(function(res) {
+        if (res && res.success) {
+          closeModal("modal-kandidat");
+          loadKandidatAdmin();
+          Swal.fire({ icon: "success", title: "Berhasil", text: res.message, timer: 1400, showConfirmButton: false });
+        } else {
+          Swal.fire("Gagal", res ? res.message : "Gagal menyimpan.", "error");
+        }
+      })
+      .catch(function(err) {
+        Swal.fire("Error Sistem", err.message, "error");
+      });
+  }
+
+  function handleHapusKandidat(id, kategori, noUrut) {
+    Swal.fire({
+      title: "Hapus Kandidat?",
+      text: "Paslon " + kategori + " No. Urut " + noUrut + " akan dihapus permanen.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#dc2626",
+      confirmButtonText: "Ya, Hapus",
+      cancelButtonText: "Batal"
+    }).then(function(result) {
+      if (result.isConfirmed) {
+        Swal.fire({ title: "Menghapus...", allowOutsideClick: false, didOpen: function() { Swal.showLoading(); } });
+        callApi("hapusKandidat", id, kategori, noUrut)
+          .then(function(res) {
+            if (res && res.success) {
+              loadKandidatAdmin();
+              Swal.fire("Terhapus!", res.message, "success");
+            } else {
+              Swal.fire("Gagal", res ? res.message : "Gagal menghapus kandidat.", "error");
+            }
+          })
+          .catch(function(err) {
+            Swal.fire("Error Sistem", err.message, "error");
+          });
+      }
+    });
+  }
+
+  // =========================================================================
+  // MODUL 4: BILIK SUARA DIGITAL (PEMILIH)
+  // =========================================================================
+  function initBilikSuara() {
+    document.getElementById("bilik-selesai").classList.add("hidden");
+    document.getElementById("bilik-area-pilih").classList.remove("hidden");
+    document.getElementById("bilik-stepper").classList.remove("hidden");
+    document.getElementById("bilik-kandidat-grid").innerHTML =
+      '<div class="col-span-full text-center py-12 text-slate-400"><i class="fa-solid fa-circle-notch fa-spin text-2xl mb-2"></i><br>Memuat surat suara...</div>';
+
+    callApi("getKandidatList")
+      .then(function(res) {
+        if (res && res.success) {
+          bilikKandidat = res.data || [];
+          tentukanLangkahBilik();
+        } else {
+          Swal.fire("Gagal", "Tidak dapat memuat daftar kandidat.", "error");
+        }
+      });
+  }
+
+  function tentukanLangkahBilik() {
+    if (!currentUser) return;
+    if (currentUser.statusOSIM !== "SUDAH") {
+      renderBilikSuara("OSIM");
+    } else if (currentUser.statusMPK !== "SUDAH") {
+      renderBilikSuara("MPK");
+    } else {
+      tampilkanLayarSelesai();
+    }
+  }
+
+  function renderBilikSuara(kategori) {
+    const isOSIM = kategori === "OSIM";
+    document.getElementById("bilik-judul").textContent = isOSIM
+      ? "Pemilihan Ketua & Wakil Ketua OSIM"
+      : "Pemilihan Ketua & Wakil Ketua MPK";
+
+    const indOSIM = document.getElementById("step-ind-osim");
+    const indMPK = document.getElementById("step-ind-mpk");
+
+    if (isOSIM) {
+      indOSIM.className = "flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow";
+      indMPK.className = "flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200 text-slate-500 text-xs sm:text-sm font-bold";
+    } else {
+      indOSIM.className = "flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold";
+      indMPK.className = "flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow";
+    }
+
+    const filtered = bilikKandidat.filter(function(k) { return k.kategori === kategori; });
+    const grid = document.getElementById("bilik-kandidat-grid");
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-500">Belum ada pasangan calon untuk kategori ' + kategori + '. Hubungi Panitia.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(function(k) {
+      const imgHtml = k.urlFoto
+        ? '<img src="' + k.urlFoto + '" alt="Paslon ' + k.noUrut + '" class="w-full h-full object-cover">'
+        : '<i class="fa-solid fa-user-group text-6xl text-emerald-700"></i>';
+      return '<div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden flex flex-col hover:shadow-xl transition duration-300">' +
+        '<div class="relative h-60 bg-emerald-950 flex items-center justify-center">' +
+          imgHtml +
+          '<div class="absolute top-3 left-3 w-12 h-12 rounded-2xl bg-yellow-400 text-emerald-950 font-extrabold text-xl flex items-center justify-center shadow-lg border-2 border-white">' + k.noUrut + '</div>' +
+          '<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-950/80 text-yellow-300 text-xs font-bold uppercase tracking-wider">' + k.kategori + '</span>' +
+        '</div>' +
+        '<div class="p-6 flex-1 flex flex-col text-center">' +
+          '<div class="mb-3">' +
+            '<span class="text-[11px] uppercase tracking-wider font-bold text-emerald-700">Calon Ketua</span>' +
+            '<h4 class="font-extrabold text-lg text-emerald-950 leading-tight">' + k.namaKetua + '</h4>' +
+            '<p class="text-xs text-slate-500">Kelas ' + k.kelasKetua + '</p>' +
+          '</div>' +
+          '<div class="mb-5 pt-2 border-t border-slate-100">' +
+            '<span class="text-[11px] uppercase tracking-wider font-bold text-amber-600">Calon Wakil Ketua</span>' +
+            '<h4 class="font-bold text-base text-slate-800 leading-tight">' + k.namaWakil + '</h4>' +
+            '<p class="text-xs text-slate-500">Kelas ' + k.kelasWakil + '</p>' +
+          '</div>' +
+          '<div class="mt-auto space-y-2.5">' +
+            '<button type="button" onclick="lihatVisiMisiById(\'' + k.id + '\')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition flex items-center justify-center gap-2"><i class="fa-solid fa-file-lines"></i> Lihat Visi &amp; Misi</button>' +
+            '<button type="button" onclick="konfirmasiPilihById(\'' + k.id + '\')" class="w-full py-3.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2"><i class="fa-solid fa-check-to-slot"></i> Pilih Paslon No. ' + k.noUrut + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function lihatVisiMisiById(id) {
+    const k = bilikKandidat.find(function(item) { return item.id === id; });
+    if (!k) return;
+    Swal.fire({
+      title: "Paslon No. " + k.noUrut + " (" + k.kategori + ")",
+      html: '<div class="text-left text-sm space-y-3 mt-2">' +
+        '<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-900 mb-1">VISI:</div><p class="text-slate-700 whitespace-pre-line">' + k.visi + '</p></div>' +
+        '<div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="font-bold text-amber-900 mb-1">MISI:</div><p class="text-slate-700 whitespace-pre-line">' + k.misi + '</p></div>' +
+      '</div>',
+      confirmButtonText: "Tutup",
+      confirmButtonColor: "#065f46"
+    });
+  }
+
+  function konfirmasiPilihById(id) {
+    const k = bilikKandidat.find(function(item) { return item.id === id; });
+    if (!k) return;
+    const fotoHtml = k.urlFoto ? '<img src="' + k.urlFoto + '" class="w-28 h-28 object-cover rounded-2xl mx-auto mb-3 border-2 border-emerald-700 shadow">' : "";
+    Swal.fire({
+      title: "Pilih Paslon No. " + k.noUrut + "?",
+      html: '<div class="text-sm text-slate-600">' +
+        fotoHtml +
+        '<p class="font-bold text-emerald-950 text-base">' + k.namaKetua + ' &amp; ' + k.namaWakil + '</p>' +
+        '<p class="text-xs text-slate-500 mt-1">Kategori: <strong>' + k.kategori + '</strong></p>' +
+        '<p class="text-xs text-red-600 mt-3 font-semibold">Pilihan yang sudah dikonfirmasi tidak dapat diubah.</p>' +
+      '</div>',
+      showCancelButton: true,
+      confirmButtonColor: "#065f46",
+      cancelButtonColor: "#64748b",
+      confirmButtonText: "Ya, Saya Yakin!",
+      cancelButtonText: "Batal"
+    }).then(function(result) {
+      if (result.isConfirmed) {
+        Swal.fire({ title: "Menyimpan Suara...", allowOutsideClick: false, didOpen: function() { Swal.showLoading(); } });
+
+        callApi("simpanSuara", currentUser.nis, k.kategori, k.id, k.noUrut)
+          .then(function(res) {
+            if (res && res.success) {
+              currentUser.statusOSIM = res.statusOSIM;
+              currentUser.statusMPK = res.statusMPK;
+              currentUser.waktuPilih = res.waktu;
+
+              Swal.fire({
+                icon: "success",
+                title: "Suara Tersimpan!",
+                text: res.message,
+                timer: 1300,
+                showConfirmButton: false
+              }).then(function() {
+                tentukanLangkahBilik();
+              });
+            } else {
+              Swal.fire("Gagal", res ? res.message : "Terjadi kesalahan.", "error");
+            }
+          })
+          .catch(function(err) {
+            Swal.fire("Kesalahan Koneksi", err.message, "error");
+          });
+      }
+    });
+  }
+
+  function tampilkanLayarSelesai() {
+    document.getElementById("bilik-stepper").classList.add("hidden");
+    document.getElementById("bilik-area-pilih").classList.add("hidden");
+    document.getElementById("bilik-selesai").classList.remove("hidden");
+
+    document.getElementById("stempel-nama").textContent = currentUser.nama + " (" + currentUser.nis + ")";
+    document.getElementById("stempel-waktu").textContent = "Tercatat: " + (currentUser.waktuPilih || new Date().toLocaleString("id-ID"));
+
+    let sisa = 10;
+    document.getElementById("countdown-logout").textContent = sisa;
+    if (logoutTimer) clearInterval(logoutTimer);
+    logoutTimer = setInterval(function() {
+      sisa--;
+      document.getElementById("countdown-logout").textContent = sisa;
+      if (sisa <= 0) {
+        clearInterval(logoutTimer);
+        logout();
+      }
+    }, 1000);
+  }
+
+  // =========================================================================
+  // MODUL 5: DASHBOARD REAL COUNT FULLSCREEN & REKAP HASIL
+  // =========================================================================
+  function startAutoRefresh() {
+    if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+    isAutoRefresh = true;
+    autoRefreshTimer = setInterval(function() {
+      const adminVisible = !document.getElementById("view-admin").classList.contains("hidden");
+      const dashVisible = !document.getElementById("tab-dashboard").classList.contains("hidden");
+      if (adminVisible && dashVisible && isAutoRefresh) {
+        loadRealCount(true);
+      }
+    }, 12000);
+  }
+
+  function toggleAutoRefresh() {
+    isAutoRefresh = !isAutoRefresh;
+    const btn = document.getElementById("btn-toggle-live");
+    const badge = document.getElementById("live-badge");
+    if (isAutoRefresh) {
+      btn.innerHTML = '<i class="fa-solid fa-pause"></i> Jeda Auto-Refresh';
+      badge.classList.add("animate-pulse", "bg-red-600");
+      badge.classList.remove("bg-slate-600");
+      loadRealCount(true);
+    } else {
+      btn.innerHTML = '<i class="fa-solid fa-play"></i> Lanjutkan Live';
+      badge.classList.remove("animate-pulse", "bg-red-600");
+      badge.classList.add("bg-slate-600");
+    }
+  }
+
+  function toggleFullscreenDashboard() {
+    const elem = document.getElementById("dashboard-fullscreen-area");
+    if (!document.fullscreenElement) {
+      elem.requestFullscreen().then(function() {
+        elem.classList.add("p-6", "overflow-y-auto");
+      }).catch(function(err) { console.error(err); });
+    } else {
+      document.exitFullscreen();
+    }
+  }
+
+  document.addEventListener("fullscreenchange", function() {
+    const elem = document.getElementById("dashboard-fullscreen-area");
+    const btn = document.getElementById("btn-fullscreen");
+    if (!elem || !btn) return;
+    if (document.fullscreenElement) {
+      btn.innerHTML = '<i class="fa-solid fa-compress"></i> Keluar Layar Penuh';
+    } else {
+      elem.classList.remove("p-6", "overflow-y-auto");
+      btn.innerHTML = '<i class="fa-solid fa-expand"></i> Layar Penuh';
+    }
+  });
+
+  function loadRealCount() {
+    callApi("getRealCountData")
+      .then(function(res) {
+        if (res && res.success && res.data) {
+          rcDataCache = res.data;
+          renderRealCountUI(res.data);
+          renderRekapTables(res.data);
+        }
+      });
+  }
+
+  function renderRealCountUI(data) {
+    const s = data.stats;
+    document.getElementById("rc-waktu-update").textContent = "Update: " + data.waktuUpdate;
+    document.getElementById("stat-dpt").textContent = s.totalDPT;
+    document.getElementById("stat-sudah").textContent = s.sudahKeduanya;
+    document.getElementById("stat-belum").textContent = s.belumMemilih;
+    document.getElementById("stat-persen").textContent = s.persenPartisipasi + "%";
+    document.getElementById("total-suara-osim").textContent = s.totalSuaraOSIM + " Suara";
+    document.getElementById("total-suara-mpk").textContent = s.totalSuaraMPK + " Suara";
+
+    chartOSIM = renderBarChart("chart-osim", chartOSIM, data.osim, ["#065f46", "#d97706", "#0284c7", "#7c3aed"]);
+    chartMPK = renderBarChart("chart-mpk", chartMPK, data.mpk, ["#b45309", "#047857", "#2563eb", "#9333ea"]);
+
+    renderRcList("list-rc-osim", data.osim);
+    renderRcList("list-rc-mpk", data.mpk);
+  }
+
+  function renderBarChart(canvasId, chartInstance, items, colors) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return null;
+    const ctx = canvas.getContext("2d");
+    const labels = items.map(function(k) { return "No. " + k.noUrut + " (" + k.namaKetua.split(" ")[0] + ")"; });
+    const values = items.map(function(k) { return k.suara; });
+
+    if (chartInstance) chartInstance.destroy();
+    return new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "Perolehan Suara",
+          data: values,
+          backgroundColor: items.map(function(_, i) { return colors[i % colors.length]; }),
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+  }
+
+  function renderRcList(containerId, items) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    if (!items || items.length === 0) {
+      el.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Belum ada kandidat.</p>';
+      return;
+    }
+    el.innerHTML = items.map(function(k) {
+      const thumb = k.urlFoto ? '<img src="' + k.urlFoto + '" class="w-full h-full object-cover">' : k.noUrut;
+      return '<div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">' +
+        '<div class="w-11 h-11 rounded-xl bg-emerald-900 text-yellow-400 font-extrabold flex items-center justify-center shrink-0 overflow-hidden">' + thumb + '</div>' +
+        '<div class="flex-1 min-w-0">' +
+          '<div class="text-xs font-extrabold text-emerald-950 truncate">No. ' + k.noUrut + ' &mdash; ' + k.namaKetua + ' &amp; ' + k.namaWakil + '</div>' +
+          '<div class="w-full bg-slate-200 rounded-full h-2 mt-1.5">' +
+            '<div class="bg-emerald-700 h-2 rounded-full transition-all duration-500" style="width: ' + k.persen + '%"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="text-right shrink-0">' +
+          '<div class="text-sm font-extrabold text-emerald-900">' + k.suara + '</div>' +
+          '<div class="text-[11px] font-bold text-slate-500">' + k.persen + '%</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function renderRekapTables(data) {
+    function buildRows(items) {
+      if (!items || items.length === 0) {
+        return '<tr><td colspan="4" class="text-center py-6 text-slate-400">Belum ada data.</td></tr>';
+      }
+      return items.map(function(k) {
+        return '<tr>' +
+          '<td class="px-3 py-2.5 font-bold">' + k.noUrut + '</td>' +
+          '<td class="px-3 py-2.5"><strong>' + k.namaKetua + '</strong> &amp; ' + k.namaWakil + '</td>' +
+          '<td class="px-3 py-2.5 text-center font-bold text-emerald-900">' + k.suara + '</td>' +
+          '<td class="px-3 py-2.5 text-center font-semibold">' + k.persen + '%</td>' +
+        '</tr>';
+      }).join("");
+    }
+    const tbOsim = document.getElementById("tbody-rekap-osim");
+    const tbMpk = document.getElementById("tbody-rekap-mpk");
+    if (tbOsim) tbOsim.innerHTML = buildRows(data.osim);
+    if (tbMpk) tbMpk.innerHTML = buildRows(data.mpk);
+  }
+
+  function cetakRekapResmi(kategori) {
+    if (!rcDataCache) return Swal.fire("Info", "Data hasil belum dimuat.", "info");
+    const items = kategori === "OSIM" ? rcDataCache.osim : rcDataCache.mpk;
+    const totalSuara = kategori === "OSIM" ? rcDataCache.stats.totalSuaraOSIM : rcDataCache.stats.totalSuaraMPK;
+    const namaOrg = kategori === "OSIM"
+      ? "ORGANISASI SISWA INTRA MADRASAH (OSIM)"
+      : "MAJELIS PERWAKILAN KELAS (MPK)";
+
+    const qrKepala = buatUrlQR("Rekap Hasil " + kategori, "Kepala Madrasah", appProfil.Nama_Kepala, appProfil.NIP_Kepala);
+    const qrWaka = buatUrlQR("Rekap Hasil " + kategori, "Waka Kesiswaan", appProfil.Nama_Waka_Kesiswaan, appProfil.NIP_Waka_Kesiswaan);
+    const qrPembina = buatUrlQR("Rekap Hasil " + kategori, "Pembina OSIM", appProfil.Nama_Pembina_OSIM, appProfil.NIP_Pembina_OSIM);
+    const qrPanitia = buatUrlQR("Rekap Hasil " + kategori, "Ketua Panitia", appProfil.Nama_Ketua_Panitia, appProfil.NIP_Ketua_Panitia);
+
+    let pemenang = null;
+    if (items.length > 0) {
+      pemenang = [...items].sort(function(a, b) { return b.suara - a.suara; })[0];
+    }
+
+    const rowsHtml = items.map(function(k) {
+      return '<tr>' +
+        '<td style="text-align:center; font-weight:bold;">' + k.noUrut + '</td>' +
+        '<td><b>' + k.namaKetua + '</b> (' + k.kelasKetua + ')</td>' +
+        '<td><b>' + k.namaWakil + '</b> (' + k.kelasWakil + ')</td>' +
+        '<td style="text-align:center; font-weight:bold;">' + k.suara + '</td>' +
+        '<td style="text-align:center;">' + k.persen + '%</td>' +
+      '</tr>';
+    }).join("");
+
+    const boxPenetapan = (pemenang && pemenang.suara > 0)
+      ? '<div class="box-penetapan"><b>PENETAPAN:</b> Berdasarkan perolehan suara terbanyak, pasangan calon <b>Nomor Urut ' +
+        pemenang.noUrut + ' (' + pemenang.namaKetua + ' &amp; ' + pemenang.namaWakil + ')</b> ditetapkan sebagai Ketua dan Wakil Ketua ' +
+        kategori + ' Terpilih ' + (appProfil.Nama_Madrasah || 'Madrasah Tsanawiyah Cipasung') + ' Tahun Pelajaran ' + (appProfil.Tahun_Pelajaran || '') + '.</div>'
+      : '';
+
+    const win = window.open("", "_blank");
+    win.document.write(
+      '<html><head><title>Rekap Hasil Pemilihan ' + kategori + '</title>' +
+      '<style>' +
+        '@page { size: A4; margin: 16mm 18mm; }' +
+        'body { font-family: Arial, sans-serif; font-size: 11.5px; color: #000; line-height: 1.4; }' +
+        '.kop { text-align: center; border-bottom: 3px double #000; padding-bottom: 8px; margin-bottom: 14px; }' +
+        '.kop h2, .kop h3, .kop p { margin: 2px 0; }' +
+        'table { width: 100%; border-collapse: collapse; margin: 10px 0; }' +
+        'th, td { border: 1px solid #000; padding: 6px 8px; }' +
+        'th { background: #eaeaea; }' +
+        '.box-penetapan { border: 1.5px solid #000; padding: 9px 12px; background: #f9f9f9; margin: 12px 0; }' +
+        '.ttd-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; margin-top: 20px; text-align: center; page-break-inside: avoid; }' +
+        '.qr-box { margin: 6px auto; width: 64px; height: 64px; }' +
+        '.qr-box img { width: 100%; height: 100%; display: block; }' +
+      '</style></head><body>' +
+      '<div class="kop">' +
+        '<h3>' + (appProfil.Nama_Yayasan || '') + '</h3>' +
+        '<h2>' + (appProfil.Nama_Madrasah || 'MADRASAH TSANAWIYAH CIPASUNG') + '</h2>' +
+        '<p>' + (appProfil.Alamat || '') + ' | NPSN: ' + (appProfil.NPSN || '-') + ' | NSM: ' + (appProfil.NSM || '-') + '</p>' +
+      '</div>' +
+      '<div style="text-align:center; font-weight:bold; font-size:13px; margin-bottom:12px;">' +
+        'BERITA ACARA &amp; REKAPITULASI HASIL PEMILIHAN<br>' +
+        'KETUA DAN WAKIL KETUA ' + namaOrg + '<br>' +
+        'TAHUN PELAJARAN ' + (appProfil.Tahun_Pelajaran || '') +
+      '</div>' +
+      '<p>Berdasarkan hasil penghitungan suara elektronik (E-Voting) yang tercatat pada <b>' + rcDataCache.waktuUpdate + ' WIB</b>, diperoleh rekapitulasi partisipasi dan perolehan suara sebagai berikut:</p>' +
+      '<table style="width:60%;">' +
+        '<tr><td>Jumlah Daftar Pemilih Tetap (DPT)</td><td width="30%"><b>' + rcDataCache.stats.totalDPT + ' Siswa</b></td></tr>' +
+        '<tr><td>Jumlah Suara Masuk (' + kategori + ')</td><td><b>' + totalSuara + ' Suara</b></td></tr>' +
+        '<tr><td>Tidak Menggunakan Hak Pilih</td><td><b>' + (rcDataCache.stats.totalDPT - totalSuara) + ' Siswa</b></td></tr>' +
+      '</table>' +
+      '<table>' +
+        '<thead><tr><th width="8%">No Urut</th><th>Calon Ketua</th><th>Calon Wakil Ketua</th><th width="14%">Jumlah Suara</th><th width="12%">Persentase</th></tr></thead>' +
+        '<tbody>' + rowsHtml + '</tbody>' +
+      '</table>' +
+      boxPenetapan +
+      '<div class="ttd-4">' +
+        '<div>Mengetahui,<br>Kepala Madrasah<div class="qr-box"><img src="' + qrKepala + '" alt="QR Kepala"></div><b><u>' + (appProfil.Nama_Kepala || '') + '</u></b><br>NIP. ' + (appProfil.NIP_Kepala || '-') + '</div>' +
+        '<div>Wakil Kepala Bidang Kesiswaan<div class="qr-box"><img src="' + qrWaka + '" alt="QR Waka"></div><b><u>' + (appProfil.Nama_Waka_Kesiswaan || '') + '</u></b><br>NIP. ' + (appProfil.NIP_Waka_Kesiswaan || '-') + '</div>' +
+        '<div>Pembina OSIM<div class="qr-box"><img src="' + qrPembina + '" alt="QR Pembina"></div><b><u>' + (appProfil.Nama_Pembina_OSIM || '') + '</u></b><br>NIP. ' + (appProfil.NIP_Pembina_OSIM || '-') + '</div>' +
+        '<div>Cipasung, ' + (appProfil.Tanggal_Pelaksanaan || '...............................') + '<br>Ketua Panitia<div class="qr-box"><img src="' + qrPanitia + '" alt="QR Panitia"></div><b><u>' + (appProfil.Nama_Ketua_Panitia || '') + '</u></b><br>NIP/NIS. ' + (appProfil.NIP_Ketua_Panitia || '-') + '</div>' +
+      '</div>' +
+      '<scr' + 'ipt>window.onload = function() { setTimeout(function(){ window.print(); }, 500); };</scr' + 'ipt></body></html>'
+    );
+    win.document.close();
+  }
+
+  function handleResetSuara() {
+    Swal.fire({
+      title: "Reset Seluruh Data Suara?",
+      text: "Tindakan ini akan menghapus semua suara masuk dan mengembalikan status semua pemilih menjadi BELUM. Masukkan Password Admin untuk konfirmasi:",
+      input: "password",
+      inputPlaceholder: "Masukkan Password Admin",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#dc2626",
+      confirmButtonText: "Ya, Reset Sekarang!"
+    }).then(function(result) {
+      if (result.isConfirmed && result.value) {
+        Swal.fire({ title: "Mereset Data...", allowOutsideClick: false, didOpen: function() { Swal.showLoading(); } });
+        callApi("resetDataSuara", result.value)
+          .then(function(res) {
+            if (res && res.success) {
+              loadRealCount();
+              Swal.fire("Berhasil!", res.message, "success");
+            } else {
+              Swal.fire("Ditolak", res ? res.message : "Gagal mereset.", "error");
+            }
+          })
+          .catch(function(err) { Swal.fire("Error", err.message, "error"); });
+      }
+    });
+  }
+</script>
 </body>
 </html>
